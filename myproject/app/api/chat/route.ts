@@ -1,4 +1,4 @@
-import { allChunks } from "@/lib/chat/knowledge";
+import { allChunks, type Chunk } from "@/lib/chat/knowledge";
 import { buildContext } from "@/lib/chat/retrieval";
 import { configuredProviders, streamCompletion, type ChatMessage } from "@/lib/chat/llm";
 import { rateLimit, clientIp, badBody } from "@/lib/rate-limit";
@@ -9,6 +9,72 @@ export const maxDuration = 30;
 
 const MAX_Q = 600;
 const MAX_TURNS = 8;
+
+type RankedChunk = { chunk: Chunk; score: number };
+
+function shortFact(text: string, title: string, sentenceLimit = 3) {
+  const cleaned = text.replace(/\s+/g, " ").trim();
+  const sentences = cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [cleaned];
+  if (sentences[0]?.includes(" project by Manav (")) sentences.shift();
+  let detail = sentences.slice(0, sentenceLimit).join(" ").trim();
+  if (detail.toLowerCase().startsWith(title.toLowerCase())) detail = `It${detail.slice(title.length)}`;
+  return detail;
+}
+
+function offlineAnswer(question: string, ranked: RankedChunk[]) {
+  const q = question.toLowerCase();
+  const email = site.email;
+  const phone = (carrier: string) => site.phones.find((p) => p.carrier.toLowerCase() === carrier)?.number;
+
+  if (/^\s*(hi|hello|hey|good morning|good afternoon)\b/.test(q)) {
+    return "Hey! I’m Lucky. I can walk you through Manav’s projects, skills and experience. What are you curious about?";
+  }
+  if (/\bncell\b/.test(q)) return `Manav’s Ncell number is ${phone("ncell")}.`;
+  if (/\bntc\b/.test(q)) return `Manav’s NTC number is ${phone("ntc")}.`;
+  if (/\bemail\b/.test(q) && !/\b(phone|number|call)\b/.test(q)) return `Email Manav at ${email}.`;
+
+  const social = site.socials.find((s) => q.includes(s.name.toLowerCase()));
+  if (social) return `Manav’s ${social.name} is ${social.url}.`;
+  if (/\b(phone|number|call|contact|reach)\b/.test(q)) {
+    return `You can reach Manav at ${email}, ${phone("ncell")} (Ncell) or ${phone("ntc")} (NTC).`;
+  }
+  if (/\b(available|availability|open to work|hiring|freelance|job seeking)\b/.test(q)) {
+    return `Manav is available. He asks people to contact him to confirm what’s current: ${email}, ${phone("ncell")} (Ncell) or ${phone("ntc")} (NTC).`;
+  }
+  if (/\b(work style|work ethic|approach|given a task)\b/.test(q) || /how does (manav|he) (like to |usually )?work/.test(q)) {
+    return "When Manav is given a task, he likes to see it through, even if that means putting in extra hours. He’s especially interested in YOLO, robotics and edge AI.";
+  }
+  if (/\b(looking for|interested in|career|what does he want to work on)\b/.test(q) || /what does (manav|he) like to work on/.test(q)) {
+    return "Manav is interested in AI/ML, robotics, R&D, software development, and networking and communications. His main technical interests are YOLO, robotics and edge AI.";
+  }
+  if (/\b(introduce|who is manav|tell me about manav|about manav)\b/.test(q)) {
+    return "Manav is a Computer Engineering undergraduate and 2026 Fusemachines AI Fellow who enjoys building complete AI systems. He works across speech and computer vision, APIs, web apps and hardware, and likes carrying projects from data and model selection through testing and deployment.";
+  }
+
+  const hits = ranked.filter((r) => r.score > 0);
+  if (/\b(skill|skills|stack|technologies|tech stack)\b/.test(q)) {
+    const skillChunks = hits.filter((r) => /skills$/i.test(r.chunk.title));
+    if (skillChunks.length) {
+      return `Manav’s stack spans a few areas:\n\n${skillChunks
+        .map((r) => `- ${r.chunk.title.replace(/^CV: Manav Acharya: /, "")}: ${r.chunk.text.replace(/^Manav lists /, "")}`)
+        .join("\n")}`;
+    }
+  }
+
+  const unique = hits
+    .filter((r, i) => !r.chunk.href || hits.findIndex((x) => x.chunk.href === r.chunk.href) === i)
+    .slice(0, 2);
+  if (unique.length) {
+    return unique
+      .map(({ chunk }) => {
+        const title = chunk.title.replace(/^(Project|Blog post|Award): /, "");
+        const detail = shortFact(chunk.text, title);
+        return chunk.href ? `**${title}** — ${detail} [Project page](${chunk.href})` : detail;
+      })
+      .join("\n\n");
+  }
+  return `I don’t have that detail in Manav’s portfolio notes yet. He can fill you in at ${email}.`;
+}
 
 function systemPrompt(context: string) {
   const today = new Date().toLocaleDateString("en-US", { dateStyle: "long", timeZone: site.timezone });
@@ -88,12 +154,8 @@ export async function POST(req: Request) {
   };
 
   if (configuredProviders().length === 0) {
-    // No API key configured: still be useful with a retrieval-only answer.
-    const top = ranked.filter((r) => r.score > 0).slice(0, 2);
-    const text = top.length
-      ? `Here's what I found:\n\n${top.map((r) => `- ${r.chunk.text}`).join("\n")}`
-      : `I'm not sure about that one. You can reach Manav at ${site.email}.`;
-    return new Response(text, { headers });
+    // Keep common portfolio questions clear and useful without a configured LLM.
+    return new Response(offlineAnswer(question.content, ranked), { headers });
   }
 
   const messages: ChatMessage[] = [{ role: "system", content: systemPrompt(context) }, ...history];
