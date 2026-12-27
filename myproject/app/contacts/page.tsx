@@ -58,7 +58,7 @@ export default function ContactsPage() {
           rel="noopener"
           className="mt-8 inline-flex items-center gap-2 text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition hover:text-white hover:decoration-zinc-300"
         >
-          <FileDown className="size-4" /> Download my resume (PDF)
+          <FileDown className="size-4" /> Download my résumé (PDF)
         </a>
       </div>
     </main>

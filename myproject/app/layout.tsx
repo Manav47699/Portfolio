@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.name}` },
   description: site.description,
-  keywords: ["Manav Acharya", "computer engineering student", "AI/ML", "Nepal", "Dharan", "robotics", "Next.js", "Django", "FastAPI", "portfolio"],
+  keywords: ["Manav Acharya", "computer engineer", "Nepal", "Dharan", "robotics", "AI", "Next.js", "Django", "FastAPI", "portfolio"],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   openGraph: {
@@ -42,7 +42,7 @@ const personLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Dharan", addressCountry: "NP" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "IOE Purwanchal Campus, Dharan" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Purwanchal Campus, Dharan" },
   sameAs: site.socials.map((s) => s.url),
   award: site.awards.map((a) => `${a.place}, ${a.event}${a.year ? ` ${a.year}` : ""}`),
 };

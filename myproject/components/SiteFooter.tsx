@@ -9,7 +9,7 @@ const LINKS: [string, string][] = [
   ["Projects", "/projects"],
   ["Blogs", "/blogs"],
   ["Contact", "/contacts"],
-  ["Resume (PDF)", site.resume],
+  ["Résumé (PDF)", site.resume],
 ];
 
 export default function SiteFooter() {
@@ -19,7 +19,7 @@ export default function SiteFooter() {
         <div>
           <p className="font-display text-2xl font-semibold tracking-tight text-zinc-50">{site.name}</p>
           <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-zinc-400">
-            Computer Engineering student working on AI, robotics and software.
+            Computer engineering student working on AI, robotics and the web.
           </p>
           <a href={`mailto:${site.email}`} className="mt-5 inline-block text-[15px] text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition hover:decoration-amber-300">
             {site.email}

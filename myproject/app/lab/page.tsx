@@ -103,7 +103,7 @@ export default async function LabPage() {
         <div className="mt-20 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 p-6 sm:p-8">
           <div>
             <div className="font-display text-xl font-semibold">See the real robot</div>
-            <p className="text-zinc-400">Competition footage and project details are on the project page.</p>
+            <p className="text-zinc-400">Competition footage, tech and story on the project page.</p>
           </div>
           <Link href="/projects/pid-line-follower" className="group inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 font-semibold text-black transition-colors hover:bg-amber-200">
             PID Line Follower <ArrowRight className="size-4 transition group-hover:translate-x-1" />

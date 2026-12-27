@@ -33,7 +33,7 @@ export default function ProjectCard({ project, className = "" }: { project: Proj
         </ul>
         <div className="relative z-10 mt-auto flex items-center justify-between pt-5">
           <span className="inline-flex items-center gap-1 text-sm font-medium text-zinc-200 transition-colors group-hover:text-amber-200">
-            View project <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            Case study <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
           <span className="flex gap-1.5">
             {project.live && (
