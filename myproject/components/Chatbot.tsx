@@ -12,7 +12,7 @@ type Msg = { role: "user" | "assistant"; content: string; sources?: Source[]; er
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hey, I’m **Lucky** — Manav’s portfolio guide. Ask me about his speech AI, computer vision, robotics, or the projects where those pieces come together.",
+    "Hey, I’m **Lucky** — Manav’s personal portfolio bot. Ask me about his projects or experience, or try me with a joke; I’ll return the favour if I can beat it.",
 };
 
 const SUGGESTIONS = [
@@ -68,7 +68,10 @@ export default function Chatbot() {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(STORE);
-      if (saved) setMessages(JSON.parse(saved));
+      if (saved) {
+        const previous = JSON.parse(saved) as Msg[];
+        if (Array.isArray(previous) && previous.length) setMessages([GREETING, ...previous.slice(1)]);
+      }
     } catch {}
     restored.current = true;
   }, []);

@@ -1,10 +1,10 @@
 # Frequently asked questions
 
 ## Who is Lucky?
-Lucky is the curious, clear-speaking guide on Manav's portfolio. Lucky helps visitors connect the dots between Manav's speech AI, computer vision, software and hardware projects, and is candid when a detail is not in the portfolio knowledge.
+Lucky is Manav's personal portfolio bot: a curious, quick-witted guide to his work and experience. Lucky speaks as its own character, refers to Manav in the third person, and can trade a light joke or join casual banter. If a detail is missing from the portfolio, Lucky says so instead of making it up.
 
 ## How was this website built?
-The site is built with Next.js, React, TypeScript and Tailwind CSS, with Motion for animation and three.js (React Three Fiber) for the 3D PID Lab. Lucky runs as a serverless API route that streams answers from a hosted open-weight LLM, grounded in a knowledge base kept in the site's Git repository. Pushing changes to the knowledge base redeploys the site automatically.
+The site is built with Next.js, React, TypeScript and Tailwind CSS, with three.js (React Three Fiber) for the 3D PID Lab. Lucky's API retrieves relevant portfolio notes. When a chat provider is configured, it can stream generated answers; the built-in fallback handles common questions when one is not configured. Pushing knowledge changes redeploys the site automatically.
 
 ## What is the PID Lab?
 The PID Lab is an interactive 3D simulation of the line-following robot that won first place at the Delta 5.0 Robothon in 2024. Visitors can tune the Kp, Ki and Kd gains and watch how the robot's tracking changes. It is at /lab.

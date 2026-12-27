@@ -1,9 +1,6 @@
 import type { Chunk } from "./knowledge";
 
-// Lightweight BM25 retrieval. The knowledge base is small enough that we usually
-// send *all* of it to the model (no embeddings, no vector DB, nothing to sync),
-// ranked so the most relevant facts come first. If it ever grows past the budget,
-// only the top-scoring chunks are sent.
+// Lightweight BM25 retrieval keeps the model's context focused on the question.
 
 const STOP = new Set(
   "a an and are as at be but by can could did do does for from had has have he her him his how i if in into is it its just me my of on or our she so than that the their them then there these they this to was we were what when where which who why will with would you your about tell does manav manav's work works worked written write wrote go goes going use used know get got show give any some much many like".split(
@@ -96,7 +93,7 @@ export function buildContext(chunks: Chunk[], query: string, budgetChars = 24000
   const ranked = rank(chunks, query);
   const picked: Chunk[] = [];
   let used = 0;
-  for (const { chunk } of ranked) {
+  for (const { chunk } of ranked.filter((r) => r.score > 0).slice(0, 8)) {
     const size = chunk.title.length + chunk.text.length + 8;
     if (used + size > budgetChars) continue;
     picked.push(chunk);

@@ -12,24 +12,44 @@ export type Chunk = {
 
 /** Chunks derived from the same content the website renders, so the bot never drifts from the site. */
 function siteChunks(): Chunk[] {
-  const out: Chunk[] = projects.map((p) => ({
-    id: `project:${p.slug}`,
-    title: `Project: ${p.title}`,
-    href: `/projects/${p.slug}`,
-    source: "content/projects.ts",
-    text: [
-      `${p.title} is a ${categoryMeta[p.category].label.toLowerCase()} project by Manav (${new Date(p.date).toLocaleDateString("en-US", { month: "long", year: "numeric" })}).`,
-      p.description,
-      p.award ? `Award: ${p.award}.` : "",
-      `Highlights: ${p.highlights.join("; ")}.`,
-      `Tech: ${p.tech.join(", ")}.`,
-      `Code: ${p.repo}.`,
-      p.live ? `Live site: ${p.live}.` : "",
-      p.archived ? "This is an older/archived project." : "",
-    ]
-      .filter(Boolean)
-      .join(" "),
-  }));
+  const out: Chunk[] = projects.flatMap((p) => {
+    const common = { href: `/projects/${p.slug}`, source: "content/projects.ts" };
+    const date = new Date(p.date).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    return [
+      {
+        ...common,
+        id: `project:${p.slug}`,
+        title: `Project: ${p.title}`,
+        text: `${p.title} is a ${categoryMeta[p.category].label.toLowerCase()} project by Manav (${date}). ${p.description}${p.archived ? " This is an older project." : ""}`,
+      },
+      {
+        ...common,
+        id: `project:${p.slug}:features`,
+        title: `Project features: ${p.title}`,
+        text: `${p.title} features: ${p.highlights.join("; ")}.`,
+      },
+      {
+        ...common,
+        id: `project:${p.slug}:technology`,
+        title: `Project technology: ${p.title}`,
+        text: `${p.title} uses ${p.tech.join(", ")}.`,
+      },
+      {
+        ...common,
+        id: `project:${p.slug}:links`,
+        title: `Project links: ${p.title}`,
+        text: `${p.title} source code: ${p.repo}.${p.live ? ` Live site: ${p.live}.` : ""}`,
+      },
+      ...(p.award
+        ? [{
+            ...common,
+            id: `project:${p.slug}:award`,
+            title: `Project award: ${p.title}`,
+            text: `${p.title} received ${p.award}.`,
+          }]
+        : []),
+    ];
+  });
 
   site.awards.forEach((a) => {
     const proj = projects.find((p) => p.slug === a.project);
