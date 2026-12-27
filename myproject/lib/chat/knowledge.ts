@@ -35,10 +35,10 @@ function siteChunks(): Chunk[] {
     const proj = projects.find((p) => p.slug === a.project);
     out.push({
       id: `site:award:${a.project}`,
-      title: `Award: ${a.place} at ${a.event} ${a.year}`,
+      title: `Award: ${a.place} at ${a.event}${a.year ? ` ${a.year}` : ""}`,
       href: `/projects/${a.project}`,
       source: "content/site.ts",
-      text: `Manav won ${a.place} at the ${a.event} competition (${a.year}) with ${proj?.title ?? a.project}. This is one of his competition wins and achievements.`,
+      text: `Manav won ${a.place} at the ${a.event} competition${a.year ? ` (${a.year})` : ""} with ${proj?.title ?? a.project}. This is one of his competition wins and achievements.`,
     });
   });
   out.push({
@@ -46,7 +46,7 @@ function siteChunks(): Chunk[] {
     title: "Contact and social links",
     href: "/contacts",
     source: "content/site.ts",
-    text: `Email: ${site.email}. ${site.socials.map((s) => `${s.name}: ${s.url}`).join(". ")}. Resume: ${site.resume}.`,
+    text: `Email: ${site.email}. Phone: ${site.phones.map((p) => `${p.carrier}: ${p.number}`).join(". ")}. ${site.socials.map((s) => `${s.name}: ${s.url}`).join(". ")}. Resume: ${site.resume}.`,
   });
   out.push({
     id: "site:pages",

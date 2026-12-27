@@ -5,11 +5,15 @@ export const site = {
   name: "Manav Acharya",
   shortName: "Manav",
   url: "https://www.manavacharya.com.np",
-  role: "Computer Engineer",
-  tagline: "Computer engineer building AI that reaches into the physical world.",
+  role: "AI/ML Developer",
+  tagline: "Building speech AI, computer vision and LLM systems that work in the real world.",
   description:
-    "Portfolio of Manav Acharya, a Computer Engineering student from Dharan, Nepal who builds robots, AI systems and full-stack web apps.",
+    "Portfolio of Manav Acharya, a Computer Engineering undergraduate and AI/ML developer from Dharan, Nepal working across speech AI, computer vision, robotics and full-stack systems.",
   location: "Dharan, Nepal",
+  phones: [
+    { carrier: "Ncell", number: "+977 9824370346" },
+    { carrier: "NTC", number: "+977 9761387869" },
+  ],
   timezone: "Asia/Kathmandu",
   email: "acharyamanav7@gmail.com",
   resume: "/resume.pdf",
@@ -19,10 +23,10 @@ export const site = {
     alias: "Eastern Regional Campus",
   },
   rotatingLines: [
-    "AI Enthusiast",
-    "Robotics Enthusiast",
-    "Combining AI and Robotics",
-    "Building Real-World Solutions",
+    "Speech AI",
+    "Computer Vision",
+    "LLM Applications",
+    "AI Meets Hardware",
   ],
   awards: [
     {
@@ -37,7 +41,7 @@ export const site = {
       year: "2025",
       project: "binfinity-ai-garbage-classifier",
     },
-  ],
+  ] satisfies ReadonlyArray<{ place: string; event: string; year?: string; project: string }>,
   socials: [
     { name: "GitHub", handle: "@Manav47699", url: "https://github.com/Manav47699", icon: "/icons/github.svg" },
     { name: "LinkedIn", handle: "Manav Acharya", url: "https://www.linkedin.com/in/manav-acharya-a252272b8/", icon: "/icons/linkedin.svg" },

@@ -44,7 +44,7 @@ const personLd = {
   address: { "@type": "PostalAddress", addressLocality: "Dharan", addressCountry: "NP" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Purwanchal Campus, Dharan" },
   sameAs: site.socials.map((s) => s.url),
-  award: site.awards.map((a) => `${a.place}, ${a.event} ${a.year}`),
+  award: site.awards.map((a) => `${a.place}, ${a.event}${a.year ? ` ${a.year}` : ""}`),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

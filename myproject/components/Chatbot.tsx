@@ -12,17 +12,17 @@ type Msg = { role: "user" | "assistant"; content: string; sources?: Source[]; er
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm **Lucky**, Manav's portfolio assistant. Ask me about his projects, tech stack, or how to reach him.",
+    "Hey, I’m **Lucky** — Manav’s portfolio guide. Ask me about his speech AI, computer vision, robotics, or the projects where those pieces come together.",
 };
 
 const SUGGESTIONS = [
-  "What competitions has Manav won?",
-  "How does BINFINITY work?",
-  "What's his tech stack?",
-  "What has he built with AI?",
+  "Tell me about Manav’s Nepali speech AI project.",
+  "How does BINFINITY sort waste?",
+  "What has Manav built with LLMs?",
+  "What is Manav’s experience with robotics?",
 ];
 
-const STORE = "lucky:v2";
+const STORE = "lucky:v3";
 
 /** Minimal, safe markdown: escapes HTML first, then bold/italic/code/links/lists. */
 function renderMarkdown(src: string) {

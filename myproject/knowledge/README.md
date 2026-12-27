@@ -15,6 +15,6 @@ GitHub Actions validates the files, then Vercel rebuilds and Lucky picks up the 
 If a file is malformed the build fails and the **previous version stays live**, so you can't break production.
 
 ## Tips
-- Write facts in the third person ("Manav built..."). Lucky answers in the third person too.
+- Write factual knowledge in the third person ("Manav built..."). Lucky speaks in its own voice and describes Manav in the third person.
 - One fact per row or section works best for retrieval.
 - Don't put anything here you wouldn't want a visitor to read. Lucky may quote it.
