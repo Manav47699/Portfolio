@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useClientValue } from "@/lib/use-client-value";
 import { openLucky } from "@/lib/lucky-events";
 
 const NAV = [
@@ -16,14 +15,8 @@ const NAV = [
   { href: "/contacts", label: "Contact", match: (p: string) => p.startsWith("/contacts") },
 ];
 
-const onScroll = (cb: () => void) => {
-  window.addEventListener("scroll", cb, { passive: true });
-  return () => window.removeEventListener("scroll", cb);
-};
-
 export default function SiteHeader() {
   const pathname = usePathname();
-  const scrolled = useClientValue(() => window.scrollY > 24, false, onScroll);
   const [open, setOpen] = useState(false);
 
   // close the drawer on navigation (state adjustment during render, no effect needed)
@@ -48,14 +41,8 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center">
-        <div
-          className={`pointer-events-auto flex items-center justify-between bg-navy text-zinc-100 transition-[width,margin,border-radius,padding] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${
-            scrolled
-              ? "mt-3 w-[min(100%-1.5rem,760px)] rounded-full px-2 py-1.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
-              : "mt-0 w-full rounded-b-[2.5rem] px-4 py-3 sm:rounded-b-full sm:px-10"
-          }`}
-        >
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/95 text-zinc-100 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <button
             className="grid size-10 place-items-center rounded-full hover:bg-white/10 lg:hidden"
             onClick={() => setOpen(true)}
@@ -73,8 +60,8 @@ export default function SiteHeader() {
                   <Link
                     href={n.href}
                     aria-current={isActive(n) ? "page" : undefined}
-                    className={`block rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors duration-200 ${
-                      isActive(n) ? "bg-amber-300 text-navy" : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                    className={`block px-3 py-2 text-[14.5px] font-medium transition-colors ${
+                      isActive(n) ? "text-amber-300" : "text-zinc-300 hover:text-white"
                     }`}
                   >
                     {n.label}
@@ -86,7 +73,7 @@ export default function SiteHeader() {
 
           <button
             onClick={() => openLucky()}
-            className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 text-sm font-medium text-zinc-100 ring-1 ring-white/15 transition hover:bg-white/10 hover:ring-white/30"
+            className="flex items-center gap-2 rounded-md py-1 pl-1 pr-2 text-sm font-medium text-zinc-100 transition-colors hover:text-amber-300"
           >
             <Image src="/images/mascot.jpeg" alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
             Ask Lucky

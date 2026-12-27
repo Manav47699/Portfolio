@@ -14,24 +14,23 @@ export default async function OG() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#0a0a0b", color: "white", position: "relative" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 64, padding: "0 80px", width: "100%" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 56, padding: "0 80px", width: "100%" }}>
           <div
             style={{
               display: "flex",
-              width: 300,
-              height: 300,
-              borderRadius: 9999,
-              border: "8px solid white",
-              boxShadow: "0 0 48px 6px rgba(255,255,255,0.22)",
+              width: 280,
+              height: 320,
+              borderRadius: 16,
+              border: "1px solid rgba(255,255,255,0.18)",
               overflow: "hidden",
             }}
           >
-            <img src={src} width={300} height={300} style={{ objectFit: "cover", width: "100%", height: "100%" }} alt="" />
+            <img src={src} width={280} height={320} style={{ objectFit: "cover", width: "100%", height: "100%" }} alt="" />
           </div>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ fontSize: 22, letterSpacing: 6, color: "#a1a1aa" }}>COMPUTER ENGINEER</div>
+            <div style={{ fontSize: 22, letterSpacing: 4, color: "#a1a1aa" }}>{site.role.toUpperCase()}</div>
             <div style={{ fontSize: 76, fontWeight: 800, color: "#fcd34d", lineHeight: 1.05, marginTop: 14 }}>Manav Acharya</div>
-            <div style={{ fontSize: 30, color: "#e4e4e7", marginTop: 18, lineHeight: 1.35 }}>{site.rotatingLines.join(" · ")}</div>
+            <div style={{ fontSize: 28, color: "#e4e4e7", marginTop: 18, lineHeight: 1.35 }}>{site.focusAreas.join(" · ")}</div>
           </div>
         </div>
       </div>

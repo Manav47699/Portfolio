@@ -12,9 +12,9 @@ const MAX_TURNS = 8;
 
 type RankedChunk = { chunk: Chunk; score: number };
 
-function shortFact(text: string, title: string, sentenceLimit = 3) {
+function shortFact(text: string, title: string, sentenceLimit = 4) {
   const cleaned = text.replace(/\s+/g, " ").trim();
-  const sentences = cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [cleaned];
+  const sentences = cleaned.split(/(?<=[!?])\s+|(?<=\.)\s+(?=[A-Z])/g);
   if (sentences[0]?.includes(" project by Manav (")) sentences.shift();
   let detail = sentences.slice(0, sentenceLimit).join(" ").trim();
   if (detail.toLowerCase().startsWith(title.toLowerCase())) detail = `It${detail.slice(title.length)}`;
@@ -61,8 +61,15 @@ function offlineAnswer(question: string, ranked: RankedChunk[]) {
     }
   }
 
-  const unique = hits
-    .filter((r, i) => !r.chunk.href || hits.findIndex((x) => x.chunk.href === r.chunk.href) === i)
+  const projectHits = hits.filter((r) => r.chunk.title.startsWith("Project: ") && r.chunk.href);
+  const namedProject = projectHits.find(({ chunk }) => {
+    const title = chunk.title.replace(/^Project: /, "").toLowerCase();
+    const slug = chunk.href?.split("/").at(-1)?.replace(/-/g, " ").toLowerCase();
+    return q.includes(title) || Boolean(slug && q.includes(slug));
+  });
+  const candidates = namedProject ? [namedProject] : projectHits.length ? projectHits : hits;
+  const unique = candidates
+    .filter((r, i) => !r.chunk.href || candidates.findIndex((x) => x.chunk.href === r.chunk.href) === i)
     .slice(0, 2);
   if (unique.length) {
     return unique

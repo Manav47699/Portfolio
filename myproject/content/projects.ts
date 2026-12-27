@@ -1,5 +1,4 @@
-// Every project on the site (home page rows, /projects, case-study pages)
-// AND the Lucky chatbot read from this file. Add a project here, push, done.
+// Project details used by the home page, project pages and Lucky.
 
 export type ProjectCategory = "robotics" | "webapp" | "application";
 
@@ -9,7 +8,7 @@ export type Project = {
   category: ProjectCategory;
   date: string; // ISO yyyy-mm-dd
   summary: string; // one line, used on cards
-  description: string; // paragraph, used on case study + chatbot
+  description: string; // project page and chatbot summary
   highlights: string[];
   tech: string[];
   video: string;
@@ -82,9 +81,9 @@ export const projects: Project[] = [
     title: "Catalyst",
     category: "webapp",
     date: "2026-01-16",
-    summary: "A launchpad for young entrepreneurs: community, mentorship, investment and an AI mentor.",
+    summary: "A startup platform with founder networking, mentorship, investment tools and AI assistance.",
     description:
-      "Catalyst is a platform for young entrepreneurs to grow their ventures, network with like-minded founders and get mentorship, both human and AI. It has a community feed and interest groups, a city-level partner map built with GeoPy and OpenStreetMap (privacy-friendly, no live GPS), a mentor marketplace with Stripe payments, an investment portal, and local LLM features through Ollama: a Llama 3.2 3B business mentor that asks follow-up questions, a Qwen-based RAG help bot on every page, and Whisper speech-to-text for hands-free brainstorming.",
+      "Catalyst is a platform for startup founders. It includes a community feed, interest groups, a city-level partner map, a mentor marketplace with Stripe payments and an investment portal. Its AI features use local models through Ollama: a Llama 3.2 3B business mentor, a Qwen-based RAG help bot and Whisper speech-to-text.",
     highlights: [
       "Next.js frontend with a Django + FastAPI backend",
       "AI mentor on Llama 3.2 (3B) via Ollama, RAG help bot with LangChain + Qwen",
@@ -103,7 +102,7 @@ export const projects: Project[] = [
     title: "Makalu Jadibuti Website",
     category: "webapp",
     date: "2025-11-20",
-    summary: "Production website for Makalu Jadibuti Production Pvt. Ltd., a real client and live today.",
+    summary: "Company and product website built for Makalu Jadibuti Production Pvt. Ltd.",
     description:
       "The official website for Makalu Jadibuti Production Pvt. Ltd., a Nepali herbal products company. Built with Next.js and Tailwind CSS and deployed to the client's own domain, it presents the company, its products and contact details.",
     highlights: [
@@ -123,9 +122,9 @@ export const projects: Project[] = [
     title: "Agrinova App",
     category: "application",
     date: "2024-12-25",
-    summary: "Offline desktop app that identifies invasive plant species with a built-in CNN.",
+    summary: "Offline desktop app for identifying invasive plant species with a built-in CNN.",
     description:
-      "AGRINOVA is an offline, downloadable desktop application that detects invasive plant species. It ships with a convolutional neural network built with TensorFlow and Keras, trained on more than 1,000 images across more than 5 classes, behind a PyQt5 interface. It was Manav's first neural-network project, and the README is honest that accuracy has room to grow.",
+      "AGRINOVA is an offline desktop application for identifying invasive plant species. It packages a TensorFlow and Keras convolutional neural network trained on more than 1,000 images across more than five classes, with a PyQt5 interface.",
     highlights: [
       "Fully offline: the CNN model ships inside the app",
       "Trained on 1,000+ images across 5+ plant classes",
@@ -174,14 +173,56 @@ export const projects: Project[] = [
     title: "First Website",
     category: "webapp",
     date: "2024-08-10",
-    summary: "Where it started: the first portfolio, hand-written in HTML and CSS.",
+    summary: "My first personal portfolio, built with HTML, CSS and Tailwind.",
     description: "Manav's first website and portfolio, hand-written with HTML, CSS and Tailwind.",
-    highlights: ["HTML + CSS + Tailwind", "The starting point of everything else here"],
+    highlights: ["HTML, CSS and Tailwind", "First personal portfolio"],
     tech: ["HTML", "CSS", "Tailwind"],
     video: "/media/first-website.mp4",
     poster: "/media/first-website.jpg",
     repo: "https://github.com/Manav47699/Old_Portfolio",
     archived: true,
+  },
+  {
+    slug: "nepali-speak",
+    title: "Nepali Speak",
+    category: "webapp",
+    date: "2026-12-18",
+    summary: "Nepali pronunciation practice with native recordings, assessment and word-level feedback.",
+    description:
+      "Nepali Speak is a pronunciation practice app built by a four-person team during the Fusemachines AI Fellowship. Learners choose a Nepali sentence, listen to a native-speaker recording, read it aloud and get pronunciation and prosody feedback by word. Manav was the lead contributor and developed the speech assessment pipeline using wav2vec2, forced alignment and Nepali grapheme-to-phoneme rules. The app uses Next.js and FastAPI and is designed to run on CPU.",
+    highlights: [
+      "Lead contributor on a four-person Fusemachines AI Fellowship team",
+      "Word-level pronunciation and prosody feedback for Nepali",
+      "Wav2vec2, forced alignment and a Nepali grapheme-to-phoneme module",
+      "Native-speaker sentence recordings and a sentence library",
+      "Next.js frontend and CPU-capable FastAPI service",
+    ],
+    tech: ["Next.js", "FastAPI", "wav2vec2", "Forced alignment", "G2P", "ONNX Runtime", "Docker"],
+    video: "/media/nepali-speak.mp4",
+    poster: "/media/nepali-speak.jpg",
+    repo: "https://github.com/fuseai-fellowship/neapli-voice-learning-app",
+    featured: true,
+  },
+  {
+    slug: "nutrinepal",
+    title: "NutriNepal",
+    category: "webapp",
+    date: "2026-11-19",
+    summary: "A Nepali meal and fitness app that estimates portions and gives advice based on personal goals.",
+    description:
+      "NutriNepal is Manav's B.E. minor project. It uses a fine-tuned YOLOv8 segmentation model to identify Nepali dishes in meal photos and estimate portions. ChromaDB matches food names with nutrition records, and a locally run language model produces dietary guidance based on a person's profile and goals. The web app uses React, Django REST and FastAPI.",
+    highlights: [
+      "Fine-tuned YOLOv8 segmentation for Nepali dishes",
+      "Portion and nutrient estimates from meal photos",
+      "ChromaDB matching against a Nepali food database",
+      "Personalized diet advice from a local Qwen 2.5 3B model through Ollama",
+      "React frontend with Django REST and FastAPI services",
+    ],
+    tech: ["React", "Django REST", "FastAPI", "YOLOv8", "ChromaDB", "Ollama", "Qwen 2.5 3B"],
+    video: "/media/nutrinepal.mp4",
+    poster: "/media/nutrinepal.jpg",
+    repo: "https://github.com/Manav47699/Minor-Project",
+    featured: true,
   },
 ];
 

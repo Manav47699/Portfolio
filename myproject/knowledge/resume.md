@@ -31,16 +31,16 @@ Manav is an Executive Member of the Robotics Club at IOE Purwanchal Campus (2026
 Manav worked as an IoT and Robotics Instructor at Makalu Secondary School in Itahari in 2025. He taught school students IoT and robotics fundamentals through hands-on projects.
 
 ## Nepali pronunciation assessment app
-For the Fusemachines AI Fellowship, Manav was the lead contributor in a four-person team building a web app that scores spoken Nepali, a low-resource language, and gives word-level pronunciation feedback. He designed a speech pipeline using wav2vec2, forced alignment, and pronunciation and prosody scoring. He developed the Nepali grapheme-to-phoneme module after benchmarking multiple approaches. The app runs on CPU and uses FastAPI, Next.js and Docker, with an extensive automated test suite. The CV does not give model scores or deployment usage numbers.
+Nepali Speak is a pronunciation practice app built by a four-person Fusemachines AI Fellowship team. Manav was the lead contributor. Learners hear a native reading, record a sentence and get word-level pronunciation and prosody feedback. Manav developed the speech assessment pipeline using wav2vec2, forced alignment and a Nepali grapheme-to-phoneme module. The app uses FastAPI and Next.js and is designed to run on CPU. The CV does not give model scores or usage numbers.
 
 ## NutriNepal: AI diet and fitness advisor
-NutriNepal is Manav's B.E. minor project. He fine-tuned YOLOv8 to recognize Nepali dishes from photos and estimate portion sizes and nutrients. The system matches food items semantically with ChromaDB and uses a local LLM to generate personalized diet advice. Its services are separated across React, Django REST and FastAPI. The CV does not specify model accuracy, dataset size or the local LLM model name.
+NutriNepal is Manav's B.E. minor project. It uses a fine-tuned YOLOv8 segmentation model to identify Nepali dishes in photos and estimate portions. ChromaDB matches food names with nutrition records, and a local language model generates diet guidance from a person's profile and goals. The web app uses React, Django REST and FastAPI. The CV does not specify model accuracy or dataset size.
 
 ## Catalyst: AI-integrated startup platform
 For the Taranga v1.0 Hackathon, Manav built Catalyst, a networking and mentorship platform for young entrepreneurs using Django REST and Next.js. He added an AI legal-guidance chatbot using LangChain, RAG and a local LLM, and integrated Stripe for payments.
 
 ## Robotics AI garbage classifier
-At the Technomorph Hackathon 2025, Manav trained a YOLOv5 model to detect waste in real time and automatically sort it into the appropriate bin using servo motors. The project received second runner-up. The portfolio case study also describes its camera, OpenCV, hand tracking, Arduino and sensor details.
+At the Technomorph Hackathon 2025, Manav trained a YOLOv5 model to detect waste in real time and sort it into the appropriate bin using servo motors. The project received second runner-up. Its project page includes the camera, OpenCV, hand tracking, Arduino and sensor details.
 
 ## Fusemachines AI Fellowship achievement
 Manav was selected for the 2026 Fusemachines AI Fellowship from more than 2,500 applicants, according to his CV.

@@ -6,9 +6,9 @@ export const site = {
   shortName: "Manav",
   url: "https://www.manavacharya.com.np",
   role: "AI/ML Developer",
-  tagline: "Building speech AI, computer vision and LLM systems that work in the real world.",
+  tagline: "Speech AI, computer vision and LLM applications.",
   description:
-    "Portfolio of Manav Acharya, a Computer Engineering undergraduate and AI/ML developer from Dharan, Nepal working across speech AI, computer vision, robotics and full-stack systems.",
+    "Portfolio of Manav Acharya, a Computer Engineering student and AI/ML developer in Dharan, Nepal.",
   location: "Dharan, Nepal",
   phones: [
     { carrier: "Ncell", number: "+977 9824370346" },
@@ -19,14 +19,13 @@ export const site = {
   resume: "/resume.pdf",
   college: {
     degree: "Bachelor's in Computer Engineering (BCT)",
-    name: "Purwanchal Campus, Dharan",
-    alias: "Eastern Regional Campus",
+    name: "IOE Purwanchal Campus, Dharan",
   },
-  rotatingLines: [
+  focusAreas: [
     "Speech AI",
     "Computer Vision",
     "LLM Applications",
-    "AI Meets Hardware",
+    "Robotics",
   ],
   awards: [
     {

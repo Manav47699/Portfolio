@@ -52,7 +52,7 @@ function siteChunks(): Chunk[] {
     id: "site:pages",
     title: "Pages on this website",
     source: "content/site.ts",
-    text: "Home (/), Projects (/projects), project case studies (/projects/<slug>), the interactive 3D PID Lab (/lab), Blogs (/blogs), Contacts (/contacts), Resume (/resume.pdf).",
+    text: "Home (/), Projects (/projects), individual project pages (/projects/<slug>), the interactive 3D PID Lab (/lab), Blogs (/blogs), Contacts (/contacts), Resume (/resume.pdf).",
   });
   return out;
 }

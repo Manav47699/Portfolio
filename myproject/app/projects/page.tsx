@@ -14,7 +14,7 @@ export default function ProjectsPage() {
         <header className="max-w-2xl">
           <h1 className="font-display text-5xl font-extrabold tracking-tight sm:text-7xl">Projects</h1>
           <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-            From competition robots to production websites. Search, filter, and open any project for the full story.
+            Projects across robotics, AI and software. Search by name or technology, or filter by category.
           </p>
         </header>
         <ProjectsExplorer />

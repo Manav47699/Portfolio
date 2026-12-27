@@ -129,7 +129,7 @@ export default function ProjectsExplorer() {
                       href={`/projects/${p.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
                     >
-                      Read case study <ArrowUpRight className="size-4" />
+                      View project <ArrowUpRight className="size-4" />
                     </Link>
                     <a
                       href={p.repo}

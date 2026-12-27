@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
-import Wave from "@/components/Wave";
 import { site } from "@/content/site";
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; msg?: string; mailto?: boolean };
@@ -39,13 +38,12 @@ export default function FeedbackForm() {
     "w-full rounded-lg border border-rule bg-white px-4 py-3 text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-zinc-900 focus:outline-none";
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-bone px-5 pb-36 pt-36 text-zinc-900 sm:px-8 sm:pb-44 sm:pt-40">
-      <Wave fill="var(--color-ink)" position="top" />
-      <div className="relative z-[5] mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr]">
+    <section id="contact" className="bg-bone px-5 py-24 text-zinc-900 sm:px-8 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Suggestions or inquiries</h2>
+          <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Get in touch</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-zinc-600">
-            Feedback on the site, a project idea, or an opportunity. It goes straight to my inbox.
+            Questions about a project, an opportunity or a collaboration? Send me a message.
           </p>
           <p className="mt-6 text-[15px] text-zinc-600">
             Or email me at{" "}
@@ -123,7 +121,6 @@ export default function FeedbackForm() {
           </form>
         )}
       </div>
-      <Wave fill="var(--color-ink)" position="bottom" />
     </section>
   );
 }

@@ -1,29 +1,25 @@
 import Image from "next/image";
 import { GraduationCap, Languages, MapPin } from "lucide-react";
-import Wave from "@/components/Wave";
 import Reveal from "@/components/Reveal";
 import { site, techStack } from "@/content/site";
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-bone text-zinc-900">
-      <Wave fill="var(--color-ink)" position="top" />
-
-      <div className="relative z-[5] mx-auto max-w-6xl px-5 pb-32 pt-32 sm:px-8 sm:pb-40 sm:pt-40">
+    <section id="about" className="bg-bone text-zinc-900">
+      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.45fr_1fr] lg:items-start">
           <div>
             <Reveal>
               <h2 className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl">About me</h2>
               <p className="mt-6 max-w-2xl text-xl leading-relaxed text-zinc-700">
-                I am an undergraduate studying Computer Engineering (BCT) at {site.college.name}, also popularly known as{" "}
-                {site.college.alias}.
+                I&apos;m studying Computer Engineering (BCT) at {site.college.name}. I&apos;m especially interested in AI/ML, robotics and projects that bring software and hardware together. When I take on a task, I try to carry it through to a working result, including testing and integration.
               </p>
             </Reveal>
 
             <Reveal delay={0.08}>
               <dl className="mt-8 grid max-w-2xl gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-3">
                 {[
-                  [GraduationCap, "Studying", "BCT, Purwanchal Campus"],
+                  [GraduationCap, "Studying", "BCT, IOE Purwanchal Campus"],
                   [MapPin, "Based in", site.location],
                   [Languages, "Speaks", site.languages.join(", ")],
                 ].map(([Icon, k, v]) => {
@@ -78,8 +74,6 @@ export default function About() {
           </Reveal>
         </div>
       </div>
-
-      <Wave fill="var(--color-ink)" position="bottom" />
     </section>
   );
 }
